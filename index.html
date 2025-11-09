@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convoyage Premier - Espace admin</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded"
+    />
+  </head>
+  <body>
+    <div class="admin-container">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="logo">CP</span>
+          <div>
+            <h1>Convoyage Premier</h1>
+            <p>Console de pilotage</p>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-panel="dashboard">
+            <span class="material-symbols-rounded">dashboard</span>
+            Tableau de bord
+          </button>
+          <button class="nav-item" data-panel="missions">
+            <span class="material-symbols-rounded">local_shipping</span>
+            Missions en cours
+          </button>
+          <button class="nav-item" data-panel="articles">
+            <span class="material-symbols-rounded">inventory_2</span>
+            Services & tarifs
+          </button>
+          <button class="nav-item" data-panel="devis">
+            <span class="material-symbols-rounded">assignment</span>
+            Demandes de devis
+          </button>
+          <button class="nav-item" data-panel="team">
+            <span class="material-symbols-rounded">group</span>
+            Chauffeurs & équipes
+          </button>
+          <button class="nav-item" data-panel="site">
+            <span class="material-symbols-rounded">public</span>
+            Site public
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main-panel">
+        <header class="panel-header">
+          <div>
+            <h2 id="panelTitle">Tableau de bord</h2>
+            <p id="panelDescription">Vue synthétique de l’activité</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn secondary" id="refreshBtn">
+              <span class="material-symbols-rounded">refresh</span>Actualiser
+            </button>
+            <button class="btn primary" id="newMissionBtn">
+              <span class="material-symbols-rounded">add</span>Nouvelle mission
+            </button>
+          </div>
+        </header>
+
+        <section class="panel-content" id="dashboardPanel">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">Missions à venir</span>
+              <strong id="statMissions">6</strong>
+              <small>M-7 à M+7 jours</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Chauffeurs mobilisés</span>
+              <strong id="statDrivers">12</strong>
+              <small>3 en attente de briefing</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Taux de satisfaction</span>
+              <strong id="statSatisfaction">98%</strong>
+              <small>Basé sur 146 avis client</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Chiffre estimé du mois</span>
+              <strong id="statRevenue">48 900 €</strong>
+              <small>+12% vs mois précédent</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel-content hidden" id="missionsPanel">
+          <div class="panel-section">
+            <h3>Missions planifiées</h3>
+            <table class="data-table" id="missionsTable">
+              <thead>
+                <tr>
+                  <th>Référence</th>
+                  <th>Client</th>
+                  <th>Type</th>
+                  <th>Chauffeur</th>
+                  <th>Statut</th>
+                  <th>Date</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button class="btn secondary" id="missionsSyncBtn">
+            <span class="material-symbols-rounded">sync</span>Synchroniser avec le site client
+          </button>
+        </section>
+
+        <section class="panel-content hidden" id="articlesPanel">
+          <form class="editor-grid" id="articleForm">
+            <h3>Créer / modifier un service</h3>
+            <label class="field">
+              <span>Nom du service</span>
+              <input type="text" name="name" required />
+            </label>
+            <label class="field">
+              <span>Code</span>
+              <input type="text" name="sku" placeholder="CPREM-001" required />
+            </label>
+            <label class="field">
+              <span>Tarif (€)</span>
+              <input type="number" name="price" min="0" step="10" required />
+            </label>
+            <label class="field full">
+              <span>Description</span>
+              <textarea name="description" rows="3"></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="reset" class="btn secondary">Annuler</button>
+              <button type="submit" class="btn primary">Enregistrer</button>
+            </div>
+          </form>
+          <div class="panel-section">
+            <h3>Services affichés sur le site</h3>
+            <table class="data-table" id="articlesTable">
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Code</th>
+                  <th>Tarif</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel-content hidden" id="devisPanel">
+          <div class="panel-section">
+            <h3>Demandes entrantes</h3>
+            <table class="data-table" id="devisTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Nom</th>
+                  <th>Email</th>
+                  <th>Type</th>
+                  <th>Statut</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel-content hidden" id="teamPanel">
+          <div class="panel-section">
+            <h3>Chauffeurs & coordinateurs</h3>
+            <table class="data-table" id="teamTable">
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Spécialité</th>
+                  <th>Disponibilité</th>
+                  <th>Dernière mission</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel-content hidden" id="sitePanel">
+          <div class="panel-section">
+            <h3>Synchronisation du site public</h3>
+            <p>
+              Depuis cet espace, vous pouvez pousser instantanément les nouveaux services, missions et
+              témoignages sur le site public “Convoyage Premier”.
+            </p>
+            <div class="site-actions">
+              <button class="btn secondary" id="openPublicSite">
+                <span class="material-symbols-rounded">open_in_new</span>Voir le site public
+              </button>
+              <button class="btn secondary" id="openStore">
+                <span class="material-symbols-rounded">storefront</span>Ouvrir la caisse
+              </button>
+            </div>
+            <button class="btn primary" id="siteSyncBtn">
+              <span class="material-symbols-rounded">cloud_upload</span>Mettre à jour le site public
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="notification" id="notification" role="status"></div>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <header class="modal-header">
+          <h3 id="modalTitle">Informations</h3>
+          <button class="modal-close" id="modalClose" aria-label="Fermer">
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </header>
+        <div class="modal-body" id="modalBody"></div>
+        <footer class="modal-footer" id="modalFooter"></footer>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
+
